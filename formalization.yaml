@@ -1,0 +1,199 @@
+version: v0.4
+project:
+  name: Complete invariants and canonical forms
+  description: For equivalence relations on finite binary strings, polynomial-time complete invariants
+    always admit polynomial-time canonical forms if and only if P equals NP. The equivalence holds relative
+    to every decision oracle. It also characterizes when every polynomial-time decidable equivalence
+    relation, or every relation with a polynomial-time canonical form, has an efficient shortlex representative.
+    One fixed relation with finite classes has a complete invariant in deterministic logspace and DLOGTIME-uniform
+    AC⁰ in the stated models. A polynomial-time canonical form for that relation would yield a polynomial-time
+    SAT witness finder.
+  authors:
+  - David Ganz
+  responsible_maintainers:
+  - David Ganz
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.CC
+  msc2020:
+  - 68Q15
+  - 68Q17
+  - 68Q25
+sources:
+- title: Invariants versus Canonical Forms
+  authors:
+  - David Ganz
+  type: paper
+  id: https://hexagonmath.org/2612.00981v2
+  location: Part I, Theorem 2.1
+  relationship: formalizes
+  author_endorsement: participated
+  note: The author directed the scope of the formalization. The formal statements fix explicit computational
+    models.
+- title: Complexity Classes of Equivalence Problems Revisited
+  authors:
+  - Lance Fortnow
+  - Joshua A. Grochow
+  type: paper
+  id: arxiv:0907.4775
+  location: Open Question 5.10
+  relationship: background
+  author_endorsement: not-contacted
+  note: Source of the canonization questions.
+- title: A Dichotomy for Planar Graph Homomorphisms with Nonnegative Weights
+  authors:
+  - Chenghua Liu
+  - Boning Meng
+  type: paper
+  id: arxiv:2610.05412
+  relationship: background
+  author_endorsement: not-contacted
+  note: The accompanying Lean library supplies the oracle model and machine constructions adapted here.
+related_formalizations:
+- id: https://github.com/liuchliuch/planar-homomorphisms-lean/tree/9428e8f8abc4ce6ee4d6e3b484675afdd2330df8
+  relationship: builds-on
+  note: The Apache-2.0 PlanarHom modules were ported to Lean 4.36. The Challenge includes the oracle
+    definitions relevant to the statements.
+- id: https://github.com/leanprover-community/mathlib4
+  relationship: builds-on
+  note: Mathlib supplies the finite-control TM2 model, polynomial arithmetic and combinatorial foundations.
+- id: swh:1:rev:aee1986bca0124ffe819c7eaf270a41a2a0e7118
+  relationship: builds-on
+  note: Earlier Lean 4.33 development in the FortnowGrochowCanonization directory. This standalone version
+    ports both parts to the module system.
+status:
+  scope: Theorem 2.1 and its fixed SAT relation, with a Cook–Levin reduction. The solution neither decides
+    P versus NP nor settles Question 5.11. The seven intended placeholders occur only in the separate
+    Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: Mathproof.FortnowGrochow.fortnow_grochow_relativized
+    file: Canonization/MainTheorem.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: Mathproof.FortnowGrochow.fortnow_grochow_unrelativized
+    file: Canonization/MainTheorem.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: Mathproof.FortnowGrochow.fg_open_question_5_10_resolution
+    file: Canonization/MainTheorem.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: Mathproof.FortnowGrochow.np_reduces_sat
+    file: Canonization/CookLevin.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: Mathproof.FortnowGrochow.sat_in_p_iff_p_eq_np
+    file: Canonization/CookLevin.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: Mathproof.FortnowGrochow.R_SAT_in_cf_iff_p_eq_np
+    file: Canonization/FixedSATTheorem.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: Mathproof.FortnowGrochow.fortnow_grochow_fixed_SAT_relation
+    file: Canonization/FixedSATTheorem.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6
+    framework: OpenAI Codex
+    tool_setup: A coding agent ported the pre-existing Lean proof sources and the oracle machine library,
+      repaired proofs against compiler feedback and prepared the Challenge, solution and verification
+      files. The model designation describes this port. The model history of the original Lean development
+      is not established here.
+    prompting_notes: Prepare both the relativized equivalence and the fixed SAT relation for independent
+      verification.
+  notes: The human author specified the results. The port, statement extraction and package review were
+    AI-assisted.
+fidelity:
+  divergences: Strings are lists of bits. Lexicographic choice uses length first, then false before
+    true. An oracle call costs one plus the two bit lengths. The logspace machine counts its work tape
+    and head position. Uniformity is defined by eight bit-costed register programs on valid indices
+    with masked outputs. No equivalence to every other formulation of DLOGTIME is claimed. The SAT encoding
+    bounds the length of a witness by the length of its instance. The witness extractor is conditional
+    on a polynomial-time canonical form.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  notes: Agent review covered the statement definitions, proof dependencies and source correspondence.
+    No independent human review of this port is claimed.
+alignment:
+  namespace: Mathproof.FortnowGrochow
+  statements:
+  - source: Ganz, Theorem 2.1
+    lean: Mathproof.FortnowGrochow.fortnow_grochow_relativized
+    module: Canonization.MainTheorem
+    status: proved
+    note: Four equivalent equalities for an arbitrary decision oracle.
+  - source: Ganz, Theorem 2.1
+    lean: Mathproof.FortnowGrochow.fortnow_grochow_unrelativized
+    module: Canonization.MainTheorem
+    status: proved
+    note: The same equivalences for the empty decision oracle.
+  - source: Ganz, Theorem 2.1
+    lean: Mathproof.FortnowGrochow.fg_open_question_5_10_resolution
+    module: Canonization.MainTheorem
+    status: proved
+    note: All three parts of Question 5.10, including the two impossible oracle separations.
+  - source: Ganz, Theorem 2.1 (Cook–Levin ingredient)
+    lean: Mathproof.FortnowGrochow.np_reduces_sat
+    module: Canonization.CookLevin
+    status: proved
+    note: Every NP language has a polynomial-time many-one reduction to the encoded SAT language.
+  - source: Ganz, Theorem 2.1 (Cook–Levin ingredient)
+    lean: Mathproof.FortnowGrochow.sat_in_p_iff_p_eq_np
+    module: Canonization.CookLevin
+    status: proved
+    note: The encoded SAT language is in P exactly when P equals NP.
+  - source: Ganz, Theorem 2.1 (fixed relation)
+    lean: Mathproof.FortnowGrochow.R_SAT_in_cf_iff_p_eq_np
+    module: Canonization.FixedSATTheorem
+    status: proved
+    note: The particular relation R_SAT admits a polynomial-time canonical form exactly when P equals
+      NP.
+  - source: Ganz, Theorem 2.1 (fixed relation)
+    lean: Mathproof.FortnowGrochow.fortnow_grochow_fixed_SAT_relation
+    module: Canonization.FixedSATTheorem
+    status: proved
+    note: Finite classes, a logspace and uniform AC⁰ invariant, the canonization equivalence and conditional
+      witness extraction.
+acknowledgements: Chenghua Liu and Boning Meng for the machine library, and the Lean and Mathlib contributors.

@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Mathproof.FortnowGrochow.fortnow_grochow_relativized",
+    "Mathproof.FortnowGrochow.fortnow_grochow_unrelativized",
+    "Mathproof.FortnowGrochow.fg_open_question_5_10_resolution",
+    "Mathproof.FortnowGrochow.np_reduces_sat",
+    "Mathproof.FortnowGrochow.sat_in_p_iff_p_eq_np",
+    "Mathproof.FortnowGrochow.R_SAT_in_cf_iff_p_eq_np",
+    "Mathproof.FortnowGrochow.fortnow_grochow_fixed_SAT_relation"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
