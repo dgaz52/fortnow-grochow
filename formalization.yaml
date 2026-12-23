@@ -7,7 +7,7 @@ project:
     relation, or every relation with a polynomial-time canonical form, has an efficient shortlex representative.
     One fixed relation with finite classes has a complete invariant in deterministic logspace and DLOGTIME-uniform
     AC⁰ in the stated models. A polynomial-time canonical form for that relation would yield a polynomial-time
-    SAT witness finder.
+    witness finder for the encoded 3-CNF language with bounded witnesses.
   authors:
   - David Ganz
   responsible_maintainers:
@@ -147,9 +147,12 @@ fidelity:
   divergences: Strings are lists of bits. Lexicographic choice uses length first, then false before
     true. An oracle call costs one plus the two bit lengths. The logspace machine counts its work tape
     and head position. Uniformity is defined by eight bit-costed register programs on valid indices
-    with masked outputs. No equivalence to every other formulation of DLOGTIME is claimed. The SAT encoding
-    bounds the length of a witness by the length of its instance. The witness extractor is conditional
-    on a polynomial-time canonical form.
+    with masked outputs. No equivalence to every other formulation of DLOGTIME is claimed. For an n-bit SAT
+    input, each binary variable index is a zero-based position in a witness of at most n bits.
+    A literal whose index falls outside the witness evaluates to false for either sign. Consequently,
+    some formulas accepted by the decoder are satisfiable in the usual sense but have no bounded
+    witness. The reduction, decision equivalence and conditional witness extraction all concern
+    this bounded-witness language.
 review:
   status: agent-reviewed
   reviewers:
@@ -178,12 +181,13 @@ alignment:
     lean: Mathproof.FortnowGrochow.np_reduces_sat
     module: Canonization.CookLevin
     status: proved
-    note: Every NP language has a polynomial-time many-one reduction to the encoded SAT language.
+    note: Every NP language has a polynomial-time many-one reduction to the encoded SAT language
+      with bounded witnesses.
   - source: Ganz, Theorem 2.1 (Cook–Levin ingredient)
     lean: Mathproof.FortnowGrochow.sat_in_p_iff_p_eq_np
     module: Canonization.CookLevin
     status: proved
-    note: The encoded SAT language is in P exactly when P equals NP.
+    note: The encoded SAT language with bounded witnesses is in P exactly when P equals NP.
   - source: Ganz, Theorem 2.1 (fixed relation)
     lean: Mathproof.FortnowGrochow.R_SAT_in_cf_iff_p_eq_np
     module: Canonization.FixedSATTheorem
@@ -195,5 +199,5 @@ alignment:
     module: Canonization.FixedSATTheorem
     status: proved
     note: Finite classes, a logspace and uniform AC⁰ invariant, the canonization equivalence and conditional
-      witness extraction.
+      witness extraction for the same bounded-witness SAT language.
 acknowledgements: Chenghua Liu and Boning Meng for the machine library, and the Lean and Mathlib contributors.
